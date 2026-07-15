@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --brand: #8B2E00;
+    --brand-dark: #5C1E00;
+    --gold: #C9933A;
+    --cream: #FAF6F0;
+    --char: #1A1410;
+    --smoke: #6B5E52;
+    --warm-border: rgba(139,46,0,0.15);
+    --sans: 'Inter', sans-serif;
+    --serif: 'Playfair Display', Georgia, serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--cream); color: var(--char); overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(26,20,16,0.92); backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px; height: 64px;
+  }
+  .nav-logo { font-family: var(--serif); font-size: 20px; color: #fff; letter-spacing: 0.02em; }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta { background: var(--brand); color: #fff; border: none; padding: 10px 22px; font-size: 13px; font-family: var(--sans); letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; font-weight: 500; }
+  .nav-cta:hover { background: var(--brand-dark); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--char);
+    display: flex; align-items: center;
+    position: relative; overflow: hidden;
+    padding: 0 48px;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(139,46,0,0.25) 0%, transparent 70%),
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,255,255,0.015) 60px, rgba(255,255,255,0.015) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(255,255,255,0.015) 60px, rgba(255,255,255,0.015) 61px);
+  }
+  .hero-badge {
+    display: inline-block;
+    color: var(--gold); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    border: 1px solid rgba(201,147,58,0.4); padding: 6px 16px; margin-bottom: 28px;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 640px; }
+  .hero h1 {
+    font-family: var(--serif); font-size: clamp(52px, 7vw, 88px); color: #fff; line-height: 1.0;
+    margin-bottom: 24px; font-weight: 700;
+  }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero-sub {
+    font-size: 16px; color: rgba(255,255,255,0.6); line-height: 1.7; max-width: 480px; margin-bottom: 40px;
+  }
+  .hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--brand); color: #fff; border: none; padding: 16px 32px;
+    font-size: 13px; font-family: var(--sans); letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; font-weight: 500; text-decoration: none; display: inline-block; transition: background 0.2s;
+  }
+  .btn-primary:hover { background: var(--brand-dark); }
+  .btn-ghost {
+    background: transparent; color: rgba(255,255,255,0.8); border: 1px solid rgba(255,255,255,0.25);
+    padding: 16px 32px; font-size: 13px; font-family: var(--sans); letter-spacing: 0.1em;
+    text-transform: uppercase; cursor: pointer; font-weight: 500; text-decoration: none;
+    display: inline-block; transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.6); color: #fff; }
+  .hero-stats {
+    position: absolute; bottom: 48px; right: 48px; z-index: 1;
+    display: flex; gap: 40px;
+  }
+  .hero-stat { text-align: right; }
+  .hero-stat .num { font-family: var(--serif); font-size: 36px; color: #fff; font-weight: 700; }
+  .hero-stat .lbl { font-size: 11px; color: rgba(255,255,255,0.45); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 2px; }
+
+  /* ABOUT STRIP */
+  .about-strip {
+    background: var(--brand); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    gap: 60px; padding: 28px 48px; flex-wrap: wrap;
+  }
+  .strip-item { display: flex; align-items: center; gap: 12px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.9; }
+  .strip-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; flex-shrink: 0; }
+
+  /* MENU SECTION */
+  .section { padding: 100px 48px; }
+  .section-eyebrow { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--brand); margin-bottom: 12px; }
+  .section-heading { font-family: var(--serif); font-size: clamp(36px, 5vw, 56px); color: var(--char); line-height: 1.1; margin-bottom: 16px; }
+  .section-sub { font-size: 16px; color: var(--smoke); line-height: 1.7; max-width: 520px; margin-bottom: 56px; }
+
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2px; }
+  .menu-card {
+    background: #fff; padding: 36px 32px; border-left: 3px solid transparent;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .menu-card:hover { border-left-color: var(--brand); transform: translateX(4px); }
+  .menu-card-tag { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .menu-card h3 { font-family: var(--serif); font-size: 22px; color: var(--char); margin-bottom: 8px; }
+  .menu-card p { font-size: 14px; color: var(--smoke); line-height: 1.6; margin-bottom: 20px; }
+  .menu-card .price { font-size: 18px; font-weight: 600; color: var(--brand); }
+
+  /* ATMOSPHERE */
+  .atmosphere { background: var(--char); padding: 100px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .atmo-visual {
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 200px 200px; gap: 8px;
+  }
+  .atmo-block { display: flex; align-items: center; justify-content: center; font-size: 48px; }
+  .atmo-block:nth-child(1) { background: var(--brand); grid-row: span 2; font-size: 80px; }
+  .atmo-block:nth-child(2) { background: rgba(255,255,255,0.06); }
+  .atmo-block:nth-child(3) { background: var(--gold); }
+  .atmo-block:nth-child(4) { background: rgba(255,255,255,0.04); font-size: 32px; }
+
+  .atmo-content .section-heading { color: #fff; }
+  .atmo-content .section-sub { color: rgba(255,255,255,0.55); }
+  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .feature-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+  .feature-icon { color: var(--gold); font-size: 16px; flex-shrink: 0; margin-top: 2px; font-style: normal; }
+
+  /* HOURS + INFO */
+  .info-section { padding: 100px 48px; background: #fff; }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px; }
+  .info-block h3 { font-family: var(--serif); font-size: 26px; color: var(--char); margin-bottom: 20px; }
+  .hours-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .hours-list li { display: flex; justify-content: space-between; font-size: 14px; color: var(--smoke); padding-bottom: 10px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .hours-list li .day { font-weight: 500; color: var(--char); }
+  .contact-item { display: flex; gap: 12px; margin-bottom: 16px; align-items: flex-start; }
+  .contact-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand); margin-bottom: 2px; }
+  .contact-val { font-size: 15px; color: var(--char); line-height: 1.5; }
+
+  /* REVIEWS */
+  .reviews-section { padding: 100px 48px; background: var(--cream); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 56px; }
+  .review-card { background: #fff; padding: 32px; }
+  .stars { color: var(--gold); font-size: 14px; letter-spacing: 2px; margin-bottom: 16px; }
+  .review-text { font-family: var(--serif); font-style: italic; font-size: 17px; color: var(--char); line-height: 1.6; margin-bottom: 20px; }
+  .reviewer { font-size: 13px; color: var(--smoke); }
+
+  /* FOOTER */
+  footer {
+    background: var(--char); color: rgba(255,255,255,0.5);
+    padding: 60px 48px 40px;
+    display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 32px;
+  }
+  .footer-brand { font-family: var(--serif); font-size: 28px; color: #fff; }
+  .footer-brand span { color: var(--gold); }
+  .footer-tagline { font-size: 13px; color: rgba(255,255,255,0.35); margin-top: 6px; letter-spacing: 0.04em; }
+  .footer-info { text-align: right; font-size: 13px; line-height: 1.8; }
+  .footer-info a { color: var(--gold); text-decoration: none; }
+  .footer-copy { width: 100%; border-top: 1px solid rgba(255,255,255,0.08); margin-top: 40px; padding-top: 24px; font-size: 12px; text-align: center; color: rgba(255,255,255,0.25); }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 120px 24px 80px; min-height: auto; }
+    .hero-stats { position: static; margin-top: 48px; justify-content: flex-start; }
+    .hero-stat { text-align: left; }
+    .section { padding: 64px 24px; }
+    .about-strip { gap: 24px; padding: 20px 24px; }
+    .atmosphere { grid-template-columns: 1fr; padding: 64px 24px; gap: 40px; }
+    .info-grid { grid-template-columns: 1fr; }
+    .info-section { padding: 64px 24px; }
+    .reviews-section { padding: 64px 24px; }
+    footer { padding: 48px 24px 32px; }
+    .footer-info { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">The <span>Hitching</span> Post</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#atmosphere">Experience</a></li>
+    <li><a href="#info">Hours</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('info').scrollIntoView({behavior:'smooth'})">Call Us</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Since 1965 · Ahwahnee, CA</div>
+    <h1>Where the <em>West</em> still eats well.</h1>
+    <p class="hero-sub">A beloved mountain institution on Highway 49 — cold beers, legendary burgers, and the kind of welcome that keeps folks coming back for decades.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">See the Menu</a>
+      <a href="#info" class="btn-ghost">Find Us</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="num">4.6</div>
+      <div class="lbl">Star rating</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">60<span style="font-size:20px">+</span></div>
+      <div class="lbl">Years open</div>
+    </div>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="about-strip">
+  <div class="strip-item"><span class="strip-dot"></span>Family Friendly</div>
+  <div class="strip-item"><span class="strip-dot"></span>Pool Tables & Darts</div>
+  <div class="strip-item"><span class="strip-dot"></span>Fireplace</div>
+  <div class="strip-item"><span class="strip-dot"></span>Happy Hour</div>
+  <div class="strip-item"><span class="strip-dot"></span>Karaoke Nights</div>
+  <div class="strip-item"><span class="strip-dot"></span>Great Cocktails</div>
+</div>
+
+<!-- MENU -->
+<section class="section" id="menu">
+  <div class="section-eyebrow">What we're cooking</div>
+  <h2 class="section-heading">Honest food,<br>mountain-sized portions.</h2>
+  <p class="section-sub">American classics made the way they're meant to be — generous, satisfying, and always worth the drive up the hill.</p>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <div class="menu-card-tag">Fan Favorite</div>
+      <h3>Western Bacon Cheeseburger</h3>
+      <p>Our signature stack — smoked bacon, cheddar, crispy onion rings and BBQ sauce on a toasted brioche bun.</p>
+      <div class="price">$14–16</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-tag">House Special</div>
+      <h3>Filet Mignon</h3>
+      <p>A proper cut, treated with respect. Served with your choice of sides for an elevated mountain dining experience.</p>
+      <div class="price">Market price</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-tag">Morning Comfort</div>
+      <h3>Biscuits & Gravy</h3>
+      <p>Homemade, thick, and generous. The kind of breakfast that sets you up right for a day in the mountains.</p>
+      <div class="price">$10–12</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-tag">Slow & Smoky</div>
+      <h3>Pulled Pork</h3>
+      <p>Low and slow, the only way to do it. Tender, smoky, and piled high — fork optional.</p>
+      <div class="price">$13–15</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-tag">Summer Sip</div>
+      <h3>Fuego Mango</h3>
+      <p>A house cocktail with a kick — fresh mango, jalapeño heat, and just enough sweetness to balance the fire.</p>
+      <div class="price">$10–12</div>
+    </div>
+    <div class="menu-card">
+      <div class="menu-card-tag">Sweet Finish</div>
+      <h3>Pecan Pie</h3>
+      <p>Made right, served warm. A proper Southern-style close to a proper Western meal.</p>
+      <div class="price">$7–9</div>
+    </div>
+  </div>
+</section>
+
+<!-- ATMOSPHERE -->
+<section class="atmosphere" id="atmosphere">
+  <div class="atmo-visual">
+    <div class="atmo-block">🤠</div>
+    <div class="atmo-block">🎱</div>
+    <div class="atmo-block">🔥</div>
+    <div class="atmo-block">🎤</div>
+  </div>
+  <div class="atmo-content">
+    <div class="section-eyebrow" style="color:var(--gold)">The experience</div>
+    <h2 class="section-heading">More than a meal —<br>it's the whole night.</h2>
+    <p class="section-sub" style="margin-bottom:36px">Come for the burgers. Stay for the pool tables, the fireplace, Tuesday karaoke, and the kind of crowd that makes strangers feel like regulars.</p>
+    <ul class="feature-list">
+      <li><span class="feature-icon">●</span>Pool tables and dart boards for a full night out</li>
+      <li><span class="feature-icon">●</span>Cozy fireplace perfect for mountain evenings</li>
+      <li><span class="feature-icon">●</span>Karaoke every Tuesday from 6 PM — show starts at 6</li>
+      <li><span class="feature-icon">●</span>Happy hour specials on food and drinks</li>
+      <li><span class="feature-icon">●</span>Fully stocked bar with craft cocktails and cold beer</li>
+    </ul>
+  </div>
+</section>
+
+<!-- HOURS + CONTACT -->
+<section class="info-section" id="info">
+  <div class="info-grid">
+    <div class="info-block">
+      <h3>Hours</h3>
+      <ul class="hours-list">
+        <li><span class="day">Monday</span><span>11am – 9pm</span></li>
+        <li><span class="day">Tuesday</span><span>11am – 10pm</span></li>
+        <li><span class="day">Wednesday</span><span>11am – 9pm</span></li>
+        <li><span class="day">Thursday</span><span>11am – 9pm</span></li>
+        <li><span class="day">Friday</span><span>11am – 10pm</span></li>
+        <li><span class="day">Saturday</span><span>11am – 10pm</span></li>
+        <li><span class="day">Sunday</span><span>11am – 9pm</span></li>
+      </ul>
+    </div>
+    <div class="info-block">
+      <h3>Find us</h3>
+      <div class="contact-item">
+        <div>
+          <div class="contact-label">Address</div>
+          <div class="contact-val">42592 CA-49<br>Ahwahnee, CA 93601</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-val"><a href="tel:+15596837917" style="color:var(--brand);text-decoration:none">(559) 683-7917</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div>
+          <div class="contact-label">Pricing</div>
+          <div class="contact-val">$20–30 per person</div>
+        </div>
+      </div>
+    </div>
+    <div class="info-block">
+      <h3>Good to know</h3>
+      <p style="font-size:14px;color:var(--smoke);line-height:1.7;margin-bottom:16px">We're a casual, family-friendly spot — come as you are. Groups and private events welcome, give us a call to arrange.</p>
+      <p style="font-size:14px;color:var(--smoke);line-height:1.7;margin-bottom:24px">Typical visit: 25 min to 2 hours depending on how good the company is.</p>
+      <a href="tel:+15596837917" class="btn-primary" style="font-size:12px;padding:12px 24px">Call (559) 683-7917</a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="section-eyebrow">What people say</div>
+  <h2 class="section-heading">4.6 stars across<br>600+ reviews.</h2>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Great service, food, event place, darts, pool tables, fun place — this spot has it all."</p>
+      <div class="reviewer">Google Review</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The staff was very kind and made my lunch very relaxing. Felt at home from the moment I walked in."</p>
+      <div class="reviewer">Google Review</div>
+    </div>
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"It's the family vibe and the country yummy burgers. Nothing else like it up in the mountains."</p>
+      <div class="reviewer">Google Review</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">The <span>Hitching</span> Post</div>
+    <div class="footer-tagline">Ahwahnee, California · Since 1965</div>
+  </div>
+  <div class="footer-info">
+    <div>42592 CA-49, Ahwahnee, CA 93601</div>
+    <div><a href="tel:+15596837917">(559) 683-7917</a></div>
+    <div style="margin-top:8px;font-size:11px">Open daily from 11am</div>
+  </div>
+  <div class="footer-copy">© The Hitching Post · Ahwahnee, CA</div>
+</footer>
+
+</body>
+</html>
